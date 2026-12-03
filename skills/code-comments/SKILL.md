@@ -7,6 +7,8 @@ description: What a comment should say, when one is required, when to delete it,
 
 One test decides it: **if this comment disappeared, what would a reader lose?** If the answer is nothing, delete it. Anything the code already says stays out of comments — when a name, a structure or a type makes it clear, renaming, extracting a function or splitting a branch beats a comment, and that work belongs inside the current change without widening its scope. A comment earns its place by carrying what the code cannot: why it is done this way, where the constraint comes from, where the edge sits.
 
+Configuration has one added default: explain the purpose of most settings. Leave out only a particularly plain setting whose key and surrounding context already communicate the purpose, so that a comment would merely repeat them.
+
 Declarations that other code calls into get block comments (JSDoc / TSDoc, docstrings, Go doc comments) so hovers and completion can show them; implementation detail and inline logic get `//`. Comment language follows the comments already in the file; a new file follows the dominant language of its directory or repository, and one file never mixes two languages.
 
 ## Find the rule for what you are changing
