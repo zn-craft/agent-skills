@@ -4,7 +4,7 @@ Read this when changing any configuration — build, lint, CI, deploy, environme
 
 Whether something is config depends on who reads it: a build, lint, CI, deploy, container or runtime process reading it makes it config. `config`, `rc`, `conf` and `.env` in a name are only hints; `Makefile`, `Cargo.toml` and `justfile` are config without any such hint. The other way round, a `config` directory imported by product code is an ordinary module — treat it as source.
 
-A config comment answers three questions: **what this setting controls, why it holds this value, and what changes if you touch it.** Anything the code already shows stays out; what is missing is the reasoning behind the choice.
+A config comment answers three questions: **what this setting controls, why it holds this value, and what changes if you touch it.** Write the purpose for most settings. Skip it only for a particularly plain setting whose key, value and immediate context directly communicate the purpose, making the comment a pure repetition. Add why this value was chosen and what changes if it is edited whenever those decisions are not obvious.
 
 ## 1. Decide first whether you may write anything
 
@@ -24,13 +24,14 @@ A config comment answers three questions: **what this setting controls, why it h
 
 ## 2. What to write
 
+- **Purpose**: by default, say what the setting controls. Omit a particularly plain setting when the key and nearby context already make its purpose direct and a comment would only repeat them. When several obvious fields belong to one group, explain the group once.
 - **Why this value**: why 3 and not 5, why this setting must be on and that one must be off.
 - **Version pinning**: when you pin a version or override a dependency, state the condition that lifts the pin, or nobody dares upgrade.
 - **Unusual steps**: non-standard flags, skipped checks, extra caching, a command that runs twice.
 - **Environment differences**: why it passes locally and fails in CI, why production needs an extra switch.
 - **Temporary workarounds**: the switch added for a specific bug, together with the condition for deleting it.
 
-More than a dozen comments in one config file usually means the file should be split, or the reasoning belongs in a document of its own (section 3).
+If explaining unfamiliar settings would make the inline comments dense, put complete item descriptions in a nearby document or schema and keep the change-site decisions inline. Every unfamiliar setting still needs its purpose covered in at least one place.
 
 ## 3. When you cannot write a comment
 
@@ -49,6 +50,17 @@ Write the outcome into `skill-memory/code-comments.md`, creating it when it does
 - For multi-environment config, state the scope: which environment, which machine, who maintains it.
 
 ## Cases
+
+Purpose by default
+✗ `requestRetryBudgetRatio: 0.2`
+✓ `# requestRetryBudgetRatio limits retry traffic as a share of normal request traffic; 0.2 caps it at 20%`
+✓ `requestRetryBudgetRatio: 0.2`
+reason: the key alone does not state the unit or effect
+
+A particularly plain setting
+✓ `port: 3000`
+no comment
+reason: the key, value and immediate context state the purpose directly; a comment would only repeat them
 
 Why this value
 ✗ `// strict mode`
