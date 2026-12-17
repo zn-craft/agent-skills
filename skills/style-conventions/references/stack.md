@@ -63,4 +63,4 @@ One component keeps its whole styling in one approach, rather than part in style
 
 ## Changing the approach
 
-Before migrating, write down where all four things land: what provides scoping, where variables live, how order is decided, and which breakpoint steps are used. Settle those first and move, keeping two systems from coexisting. Whether to change follows the probe in the main file, asked once and recorded in `skill-memory/style-conventions.md`.
+Before migrating, write down where all four things land: what provides scoping, where variables live, how order is decided, and which breakpoint steps are used. Settle those first and move, keeping two systems from coexisting. Whether to change follows the probe in the main file, asked once and recorded in `.agents/skill-memory/style-conventions.md`.

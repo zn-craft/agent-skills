@@ -26,7 +26,7 @@ description: 规划 JS/TS 前端应用、组件库和工具库的模块目录、
 | 文件 | 职责 | 什么时候才建 |
 | --- | --- | --- |
 | `xx.ts` / `xx.tsx` / `xx.vue` / `xx.js` | 主逻辑，基名与目录名一致。承载实现和交互，其他文件负责的声明与配置不在这里重复定义 | 总是先有它 |
-| `index.ts` / `index.js` | 模块入口，默认只做 re-export。模块外部从这里引用，内部文件直接引用目标文件。原生小程序把 `index.ts` 用作页面或组件主逻辑时，从框架 | 模块被外部引用时 |
+| `index.ts` / `index.js` | 只做 re-export 的公共入口。汇总子模块的目录用 `export * from` 完整转发每个子模块入口；与平级文件同层的入口按需显式导出公开成员。原生小程序把 `index.ts` 用作页面或组件主逻辑时，沿用框架要求 | 模块被外部引用时 |
 | `xx.config.ts` / `xx.config.js` | 模块级固定值、配置项、映射和默认值；不执行初始化、注册、IO 等副作用 | 实际出现需要独立管理的运行期值时 |
 | `xx.type.ts` | 类型声明及本模块取值定义：`interface`、`type`、`enum`、`as const` 取值表及其派生类型；不放副作用。JS 项目用 JSDoc `@typedef` 或仓库已有约定 | 出现上述声明时。它们默认就放这里，不要求先被多处引用 |
 | `xx.mock.ts` / `xx.mock.js` | mock 数据及生成 mock 的函数 | 测试、预览或联调需要 mock 数据时 |
@@ -64,16 +64,29 @@ description: 规划 JS/TS 前端应用、组件库和工具库的模块目录、
 
 ## 导出与引用
 
-- 模块入口只导出，不写实现；TS 项目使用 `index.ts`，JS 项目使用 `index.js`。模块内部文件互相引用时用相对路径直连目标文件，不要绕回入口，避免循环依赖。
+- 模块入口只导出，不写实现；TS 项目使用 `index.ts`，JS 项目使用 `index.js`。目录汇总子模块时，用 `export * from` 完整转发每个子模块的公共入口；入口与平级文件同层时，只显式导出需要公开的成员。两种方式可以出现在同一目录：
+
+```ts
+// src/user/index.ts
+export * from "./profile";
+export * from "./settings";
+export { UserAvatar } from "./userAvatar";
+
+// src/user/profile/index.ts
+export { ProfileCard } from "./profileCard";
+export type { ProfileCardProps } from "./profileCard.type";
+```
+
+- 子模块入口决定公开面，父入口完整转发。模块内部文件互相引用时用相对路径直连目标文件，不经过入口；这样既避免循环依赖，也让内部文件不进入公共引用链路。
 - 对外只认模块入口：外部要用的东西都在这里导出，外部也只用它引用（`import { xx } from "@/modules/user"`），不要写 `from "@/modules/user/impl/detail"`。绕过入口深挖内部文件会让依赖跨层成环，对方目录一动还会波及所有调用方。
 - 具名导出优先；框架或加载机制要求默认导出时（路由 / 懒加载、页面入口等）才用 `export default`。导出顺序：方法 / 组件 → 类型 → 常量，类型用 `export type { ... }` 单独一行。
-- 模块入口是对外契约，库和包的导出面等于兼容性承诺。重构时先补入口再移动实现，外部 import 路径就不用改。
+- 模块入口是对外契约，库和包的导出面等于兼容性承诺。改变子模块入口导出的成员属于公开 API 变更。重构时先补入口再移动实现，外部 import 路径就不用改。
 - 模块下的子目录（`components/`、`hooks/`、`composables/`、`utils/`）沿用同一套文件分工。
 - 测试文件默认与实现同级；仓库已有 `__tests__/` 约定时沿用仓库的。
 
 ## 需要用户拍板时
 
-- 先读项目里的 `skill-memory/js-module-structure.md`，命中就照做、不再问。
+- 先读项目里的 `.agents/skill-memory/js-module-structure.md`，命中就照做、不再问。
 - 只在这类答案会影响整个仓库时问：目录与文件用哪种命名风格、是否给每个模块补入口、类型文件放模块内还是公共目录。
 - 问完把结论和一句理由写进该文件，一行一条「结论 —— 一句理由」，不抄对话。
 - 其余按现状定：单个模块叫什么、某个文件放哪、这个模块要不要 `.mock.ts`。

@@ -53,6 +53,6 @@ Everyday client changes start from the rules above. Look up the matching documen
 
 ## Business behavior to confirm
 
-Before writing, look at `skill-memory/react-best-practices.md` in the project and read the relevant entries. Follow a record that still matches the code, and update it where it no longer does. Ask only when the requirement, the implementation and the record all leave it open and the answer changes what the user sees, for example whether selected rows survive a page change.
+Before writing, look at `.agents/skill-memory/react-best-practices.md` in the project and read the relevant entries. Follow a record that still matches the code, and update it where it no longer does. Ask only when the requirement, the implementation and the record all leave it open and the answer changes what the user sees, for example whether selected rows survive a page change.
 
 Record only long-lived decisions with one line of reasoning. Create the file when it is missing, and update an entry in place when the decision changes.

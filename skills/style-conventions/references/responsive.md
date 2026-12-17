@@ -4,7 +4,7 @@ The test: one look at a narrow screen and one at a wide screen is enough to judg
 
 ## Breakpoints follow the existing ones
 
-Copy the widths the repository already uses, keep new components to those steps, and match the direction existing code takes, either all `width >= 640px` or all descending. Mixing directions leaves gaps nobody tests. A genuinely new step follows the probe in the main file, asked once, with the answer recorded in `skill-memory/style-conventions.md`.
+Copy the widths the repository already uses, keep new components to those steps, and match the direction existing code takes, either all `width >= 640px` or all descending. Mixing directions leaves gaps nobody tests. A genuinely new step follows the probe in the main file, asked once, with the answer recorded in `.agents/skill-memory/style-conventions.md`.
 
 ## Components respond to their container first
 

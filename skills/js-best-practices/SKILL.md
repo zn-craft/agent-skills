@@ -67,6 +67,6 @@ Write with the rules above first, and look up the matching document when a speci
 
 ## When the user has to decide
 
-- Read `skill-memory/js-best-practices.md` first; a recorded answer is followed without asking again.
+- Read `.agents/skill-memory/js-best-practices.md` first; a recorded answer is followed without asking again.
 - Ask only when the answer changes code in more than one place; afterwards write the conclusion and one line of reasoning into that file, one "decision — reason" per line, not the conversation.
 - Everything else follows the code as it is: local naming, the parameter shape of a single function, which layer a `try` belongs in.

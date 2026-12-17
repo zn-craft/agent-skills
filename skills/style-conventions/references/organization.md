@@ -54,4 +54,4 @@ Every rule in a shared file should be able to name who uses it; when it cannot, 
 
 ## Changing the organization
 
-Whether to change follows the probe in the main file, asked once and recorded in `skill-memory/style-conventions.md`. Migrate one kind at a time: tokens first, then shared snippets, and component styles last; stopping halfway leaves two paths and no one knows which to use.
+Whether to change follows the probe in the main file, asked once and recorded in `.agents/skill-memory/style-conventions.md`. Migrate one kind at a time: tokens first, then shared snippets, and component styles last; stopping halfway leaves two paths and no one knows which to use.

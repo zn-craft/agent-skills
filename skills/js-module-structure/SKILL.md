@@ -26,7 +26,7 @@ Directory and file names are lowerCamelCase: `userCard/userCard.ts`, `userCard/u
 | File | Role | When to create it |
 | --- | --- | --- |
 | `xx.ts` / `xx.tsx` / `xx.vue` / `xx.js` | Main logic with the basename matching the directory. It carries implementation and interaction and does not duplicate declarations or configuration owned by siblings | Always the first file |
-| `index.ts` / `index.js` | Module entry that re-exports by default. Outside code imports here; internal files import their targets directly. A native mini program follows the framework when `index.ts` is the page or component main logic | When the module is imported from outside |
+| `index.ts` / `index.js` | Public entry that only re-exports. An entry aggregating child modules forwards every child entry with `export * from`; an entry beside sibling files explicitly exports the public members it needs. A native mini program follows the framework when `index.ts` is the page or component main logic | When the module is imported from outside |
 | `xx.config.ts` / `xx.config.js` | Module-level fixed values, configuration, mappings and defaults with no initialization, registration, I/O or other side effects | When runtime values genuinely need separate ownership |
 | `xx.type.ts` | Type declarations and module value definitions: `interface`, `type`, `enum`, `as const` value tables and their derived types, with no side effects. A JS project uses JSDoc `@typedef` or its existing type-file convention | When those declarations appear. They live here by default, with no reuse threshold |
 | `xx.mock.ts` / `xx.mock.js` | Mock data and the functions that generate it | When tests, previews or integration work need mock data |
@@ -64,16 +64,29 @@ If those siblings already exist, update them instead of adding a second declarat
 
 ## Exports and imports
 
-- The module entry exports and does nothing else; use `index.ts` in TypeScript projects and `index.js` in JavaScript projects. Files inside the module import each other by relative path straight to the target, never back through the entry, which keeps cycles out.
+- The module entry exports and does nothing else; use `index.ts` in TypeScript projects and `index.js` in JavaScript projects. When a directory aggregates child modules, forward every child module's public entry with `export * from`. When an entry sits beside sibling files, explicitly export only the members that should be public. Both patterns can appear in one directory:
+
+```ts
+// src/user/index.ts
+export * from "./profile";
+export * from "./settings";
+export { UserAvatar } from "./userAvatar";
+
+// src/user/profile/index.ts
+export { ProfileCard } from "./profileCard";
+export type { ProfileCardProps } from "./profileCard.type";
+```
+
+- The child entry decides its public surface and the parent forwards it in full. Files inside the module import each other by relative path straight to the target, never back through an entry, which keeps cycles out and leaves internal files out of the public import graph.
 - The outside only knows the module entry: it exports what outside code may use, and outside code imports only through it (`import { xx } from "@/modules/user"`), never `from "@/modules/user/impl/detail"`. Reaching past the entry drags dependencies across layers and breaks every caller when that directory moves.
 - Named exports come first; `export default` is for a framework or loader that requires it, such as routing, lazy loading or a page entry. Export order: methods and components, then types, then constants, with types on their own `export type { ... }` line.
-- The module entry is the outward contract, and for a published library the export surface is a compatibility promise. When refactoring, add to the entry first and move the implementation after, so external import paths stay put.
+- The module entry is the outward contract, and for a published library the export surface is a compatibility promise. Changing which members a child entry exposes is a public API change. When refactoring, add to the entry first and move the implementation after, so external import paths stay put.
 - Subdirectories of a module (`components/`, `hooks/`, `composables/`, `utils/`) follow the same file roles.
 - A test file sits beside its implementation by default, and follows a repository that already keeps them in `__tests__/`.
 
 ## When the user has to decide
 
-- Read the project's `skill-memory/js-module-structure.md` first; a recorded answer is followed without asking again.
+- Read the project's `.agents/skill-memory/js-module-structure.md` first; a recorded answer is followed without asking again.
 - Ask only when the answer affects the whole repository: which naming style directories and files use, whether every module gets an entry, and whether type files live in the module or in a shared directory.
 - Afterwards write the conclusion and one line of reasoning into that file, one "decision — reason" per line, not the conversation.
 - Everything else follows the current state: what a single module is called, where one file goes, whether this module needs a `.mock.ts`.

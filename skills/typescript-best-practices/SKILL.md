@@ -40,7 +40,7 @@ Write to the rules above first. Look up the matching document when a specific qu
 
 ## When the user has to decide
 
-- Read `skill-memory/typescript-best-practices.md` first; a recorded answer is followed without asking again.
+- Read `.agents/skill-memory/typescript-best-practices.md` first; a recorded answer is followed without asking again.
 - What to ask: how far to tighten strictness, how much of the legacy `any` to narrow, whether types deserve their own file, whether an inheritance chain should be split.
 - Ask only when the answer changes code in more than one place; write the conclusion and one line of reasoning into that file afterwards, not the conversation.
 - Everything else follows the code as it is: naming, whether a local type gets extracted, whether a particular `as` stays, and the decisions the project already made, such as an existing type file or an enum already in use.
