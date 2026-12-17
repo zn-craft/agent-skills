@@ -2,7 +2,7 @@
 
 The test: changing a brand colour or a spacing scale touches the token definitions only.
 
-With no token system in place, do not build a three-layer structure for one change and do not open a variables file to look complete: write values the way the code already does and list the values used in the explanation. Whether they should be gathered into a set is decided by the probe in the main file; once asked, the conclusion goes into `skill-memory/style-conventions.md`. Colour and spacing values from a design file look for a matching semantic token first, and a missing one joins the scale rather than being copied into the component as a literal.
+With no token system in place, do not build a three-layer structure for one change and do not open a variables file to look complete: write values the way the code already does and list the values used in the explanation. Whether they should be gathered into a set is decided by the probe in the main file; once asked, the conclusion goes into `.agents/skill-memory/style-conventions.md`. Colour and spacing values from a design file look for a matching semantic token first, and a missing one joins the scale rather than being copied into the component as a literal.
 
 ## Three layers
 

@@ -40,7 +40,7 @@ description: TypeScript 的类型建模与写法决策。新建、修改、评�
 
 ## 需要用户拍板时
 
-- 先读 `skill-memory/typescript-best-practices.md`，命中就照做，不再问。
+- 先读 `.agents/skill-memory/typescript-best-practices.md`，命中就照做，不再问。
 - 要问的：严格项怎么收、存量 `any` 收到什么范围、类型要不要单独抽文件、继承层次要不要拆。
 - 只在这类答案会影响多处代码时问；问完把结论和一句理由写进该文件，不抄对话。
 - 其余按代码现状定：命名、局部类型拆不拆、某个 `as` 留不留，以及工程里已有的同类决定（已有类型文件、已在用枚举）。

@@ -17,7 +17,7 @@ Before writing, establish these in the repository, and follow whatever is alread
 - Theme mechanism: `data-theme`, `.dark`, `prefers-color-scheme` or something else.
 - Component library and design reference: whether the library ships spacing and colour scales that can be reused, and whether there is a design file, design system or UI kit.
 - Inline styles: whether the `style` in a template carries a runtime value or a static one.
-- Decisions already recorded: whether `skill-memory/style-conventions.md`, another file or a comment states something like "no variable system here", "these three breakpoints only" or "everything goes through this approach". A recorded decision is followed without asking again.
+- Decisions already recorded: whether `.agents/skill-memory/style-conventions.md`, another file or a comment states something like "no variable system here", "these three breakpoints only" or "everything goes through this approach". A recorded decision is followed without asking again.
 
 A change of approach is raised on its own rather than migrated on the way past. When something cannot be established, do not fill it in from habit:
 
@@ -25,7 +25,7 @@ A change of approach is raised on its own rather than migrated on the way past. 
 - No breakpoint convention: reuse the widths existing pages use; finding none, solve it with container queries and fluid sizes first and add no new `@media` step.
 - No theme mechanism: follow the system (`prefers-color-scheme`) rather than inventing `data-theme`.
 
-Things the user decides — introducing a variable system, adding a breakpoint step, changing the approach or the organization, touching a component library's own styles — are asked once per session, and the answer is used from then on without asking again. The answer goes into the project's `skill-memory/style-conventions.md`, created when missing, recording only conclusions that outlive the session; it lives in the project, where the next probe reads it, so a new session, a new person or a new tool never asks twice.
+Things the user decides — introducing a variable system, adding a breakpoint step, changing the approach or the organization, touching a component library's own styles — are asked once per session, and the answer is used from then on without asking again. The answer goes into the project's `.agents/skill-memory/style-conventions.md`, created when missing, recording only conclusions that outlive the session; it lives in the project, where the next probe reads it, so a new session, a new person or a new tool never asks twice.
 
 Judgement calls and self-checks are yours: apply the default and do not turn it into a question. When a record and the repository disagree, the repository wins and the record is updated.
 

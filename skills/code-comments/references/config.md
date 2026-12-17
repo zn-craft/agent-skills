@@ -35,13 +35,13 @@ If explaining unfamiliar settings would make the inline comments dense, put comp
 
 ## 3. When you cannot write a comment
 
-For formats that do not support comments, such as strict JSON, write none — and do not smuggle one in as a data field. If this change really carries a value decision worth recording, read `skill-memory/code-comments.md` in the project first: a recorded answer is followed without asking again. With no record, ask once whether to generate a separate document:
+For formats that do not support comments, such as strict JSON, write none — and do not smuggle one in as a data field. If this change really carries a value decision worth recording, read `.agents/skill-memory/code-comments.md` in the project first: a recorded answer is followed without asking again. With no record, ask once whether to generate a separate document:
 
 - User agrees: write a Markdown file covering why each setting is what it is and what changes if it is touched. The user picks the location and the name; given neither, put it next to the file as `<filename>.notes.md`.
 - User declines: stop there, generate nothing, and do not ask again.
 - Nothing to explain (formatting only, routine version bumps): do not ask. Runtime or toolchain minimums, pinned versions and skipped checks are decisions that do deserve the question.
 
-Write the outcome into `skill-memory/code-comments.md`, creating it when it does not exist.
+Write the outcome into `.agents/skill-memory/code-comments.md`, creating it when it does not exist.
 
 ## 4. Traps
 

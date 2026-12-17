@@ -8,7 +8,7 @@
 
 ```text
 src/
-├── index.ts                    # 包入口，只 re-export 各能力的 index.ts
+├── index.ts                    # export * from "./formatDate"; export * from "./deepMerge";
 ├── formatDate/
 │   ├── index.ts                # export { formatDate } from "./formatDate";
 │   │                           # export type { IFormatDateOptions } from "./formatDate.type";
@@ -22,7 +22,7 @@ src/
     └── deepMerge.test.ts
 ```
 
-- 顶层 `src/index.ts` 只 re-export 各能力的 `index.ts`，不写实现。
+- 顶层 `src/index.ts` 用 `export * from` 完整转发每个能力的公共入口，不写实现。
 - 一个能力只导出一个概念，`deepMerge` 这类目录不要再拉出 `objectUtils`、`commonUtils` 桶目录。
 - 测试文件跟实现同级；测试工具和覆盖要求沿用项目规则。
 
@@ -30,7 +30,7 @@ src/
 
 ```text
 src/
-├── index.ts                    # export { Button } from "./button";
+├── index.ts                    # export * from "./button"; export * from "./theme";
 ├── button/
 │   ├── index.ts                # export { Button } from "./button";
 │   │                           # export type { IButtonProps, ButtonVariant } from "./button.type";
@@ -61,5 +61,5 @@ src/
 ## 什么不该做
 
 - 不要为了"以后可能扩展"提前建 `utils/`、`helpers/`、`constants/` 这类通用桶，它们最后会变成什么都往里塞的垃圾场。
-- 不要把内部实现文件暴露成公开导出（`export * from "./internal/xxx"`），一旦有人依赖就改不动了。
+- 不要把内部实现文件或测试文件挂进公共入口（`export * from "./internal/xxx"`）。父入口转发子模块的公共入口，由子模块入口决定平级文件中哪些成员公开；一旦外部代码能依赖内部文件，它就改不动了。
 - 导出面的兼容策略沿用项目的版本管理规则。

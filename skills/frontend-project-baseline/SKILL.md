@@ -28,7 +28,7 @@ That table is the checklist, and the order comes from three hard constraints: th
 
 ## How it works
 
-Detect first, then fill the gaps, and **keep every choice already in place**. Replacing husky with lefthook or ESLint with Biome is a separate migration decision, not something to fold into completing the baseline; when it genuinely should change, raise it on its own for the user to decide, and record the answer in `skill-memory/frontend-project-baseline.md` so the next run follows it without asking again. A team convention that is explicit and conflicting wins.
+Detect first, then fill the gaps, and **keep every choice already in place**. Replacing husky with lefthook or ESLint with Biome is a separate migration decision, not something to fold into completing the baseline; when it genuinely should change, raise it on its own for the user to decide, and record the answer in `.agents/skill-memory/frontend-project-baseline.md` so the next run follows it without asking again. A team convention that is explicit and conflicting wins.
 
 Changing config takes two paths with very different cost, chosen by how much is changing.
 
