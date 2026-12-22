@@ -6,7 +6,7 @@ The test: scoping, variables, specificity and breakpoints each have one settled 
 | --- | --- | --- | --- |
 | Global CSS with BEM | A naming convention | `:root` in `tokens.css` | Once naming drifts nothing stops it |
 | CSS Modules | A build-time hash on class names | `:root` variables or `tokens.module.css` | Reuse needs explicit `composes`, not a hand copy |
-| Vue SFC `scoped` | A compiled attribute selector on nodes | Global variables referenced from the component's `<style>` | Reaching in must be written as `:deep()` |
+| Existing Vue SFC `scoped` | A compiled attribute selector on nodes | Global variables referenced from the component's `<style>` | New Vue components use a separate CSS Module; reaching in from an existing block uses `:deep()` |
 | Tailwind | The class names are the styles | A CSS `@theme` block, or `tailwind.config.js` on v3 | Values outside the config do not become `w-[13px]` |
 | Mini program wxss | No real scoping; pages and components each keep their own | A `page` selector in `app.wxss` | Component styles written into `app.wxss` |
 | CSS-in-JS | Class names generated at runtime | A theme object or variables | Interpolation references variables, never string building |

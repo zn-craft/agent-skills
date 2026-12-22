@@ -6,7 +6,7 @@
 | --- | --- | --- | --- |
 | 全局 CSS + BEM | 命名约定 | `tokens.css` 的 `:root` | 命名失控后没人拦得住 |
 | CSS Modules | 构建时给类名加哈希 | `:root` 变量或 `tokens.module.css` | 复用要显式 `composes`，不要手抄 |
-| Vue / SFC `scoped` | 编译时给节点加属性选择器 | 组件内 `<style>` 引用的全局变量 | 穿透必须写成 `:deep()` |
+| 现有 Vue / SFC `scoped` | 编译时给节点加属性选择器 | 组件内 `<style>` 引用的全局变量 | 新 Vue 组件使用独立 CSS Module；现有样式块穿透写成 `:deep()` |
 | Tailwind | 类名本身就是样式 | CSS 的 `@theme` 块，v3 项目是 `tailwind.config.js` | 配置外的值不要写成 `w-[13px]` |
 | 小程序 wxss | 没有真正的作用域，页面与组件各一份 | `app.wxss` 的 `page` 选择器 | 在 `app.wxss` 里写组件样式 |
 | CSS-in-JS | 运行时生成类名 | 主题对象或变量 | 插值只引用变量，不拼字符串 |

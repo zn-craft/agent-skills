@@ -28,7 +28,7 @@ src/
       home.module.css
 ```
 
-Component styles live in the component directory and `styles/` keeps only what crosses components. Swapping `.module.css` for a Vue scoped `<style>`, a `.wxss` file or a Tailwind entry file changes nothing about the placement.
+Component styles live in the component directory and `styles/` keeps only what crosses components. A new Vue component uses a separate `.module.css` file beside it. An existing project that already keeps Vue styles in `<style scoped>` keeps that placement until a separate migration. A `.wxss` file or a Tailwind entry file changes nothing about the placement.
 
 ## Where one new style goes
 

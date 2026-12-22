@@ -2,7 +2,7 @@
 
 The test: this style can only take effect inside the component it belongs to.
 
-Take scoping in this order: `xxx.module.css` (CSS Modules), an SFC's `<style scoped>`, component-level wxss, scoped styled components, and only then global CSS with a naming prefix. Whichever the repository uses is the one to follow, never two side by side.
+Take scoping in this order: `xxx.module.css` (CSS Modules), an existing SFC's `<style scoped>`, component-level wxss, scoped styled components, and only then global CSS with a naming prefix. A new Vue component uses the separate CSS Module file; an existing project's style block is followed without mixing the two in one component. Whichever the repository uses is the one to follow, never two side by side.
 
 ```css
 /* Wrong: .card in a global file, and the second page using the same class collides */
@@ -46,6 +46,8 @@ Reuse a whole rule by composing rather than copying: `composes` in CSS Modules, 
 Once two or more components reference a class it is no longer component styling: it moves to the global layer and is expressed as a variable or a base class.
 
 ## Reaching into a child component needs a published exit
+
+The example below applies when the project already uses an SFC style block. A new Vue component should first let the child expose a prop or CSS variable and keep its own rules in a separate module.
 
 ```vue
 <style scoped>

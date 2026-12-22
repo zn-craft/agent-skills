@@ -1,6 +1,6 @@
 ---
 name: react-best-practices-zh
-description: 写、改或评审 React 组件时使用。涵盖组件拆分、状态归属、Hooks、Effect、数据请求、渲染和交互性能。SSR 或 RSC 按项目版本查阅。不负责构建配置、TypeScript 类型设计和 CSS 规范。
+description: 任务涉及由 React 或生态库驱动的任何行为时使用，以判断并落实 React 实现选择，不论行为位于组件内还是组件外。不负责打包器配置、样式表、测试配置或语言层 JS/TS 决策。
 ---
 
 # React 最佳实践

@@ -28,7 +28,7 @@ src/
       home.module.css
 ```
 
-组件样式写在组件目录里，`styles/` 只留跨组件的部分。`.module.css` 换成 `.vue` 的 scoped `<style>`、`.wxss` 或 Tailwind 的入口文件，位置不变。
+组件样式写在组件目录里，`styles/` 只留跨组件的部分。新 Vue 组件在组件旁使用独立的 `.module.css` 文件；现有项目已经把 Vue 样式写在 `<style scoped>` 中时，保留该位置，迁移单独进行。换成 `.wxss` 或 Tailwind 入口文件时，位置不变。
 
 ## 一段新样式落在哪
 

@@ -1,6 +1,6 @@
 ---
 name: react-best-practices
-description: React component work, covering boundaries between components, where state lives, Hooks, Effects, data fetching, rendering and interaction performance. Use when writing, changing or reviewing React components. For SSR or RSC, consult the guidance for the project's version. Does not cover build configuration, TypeScript type design or CSS conventions.
+description: Set React implementation choices when work touches any behavior powered by React or a library in its ecosystem, whether inside a component or outside one. This skill is not for bundler configuration, stylesheets, test setup or language-level JS/TS decisions.
 ---
 
 # React best practices

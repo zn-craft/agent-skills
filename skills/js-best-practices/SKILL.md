@@ -1,6 +1,6 @@
 ---
 name: js-best-practices
-description: Use when writing, changing or reviewing JS/TS code. Covers language-level implementation choices, runtime tradeoffs, error handling, and import syntax and selective imports in relation to bundle size.
+description: Use when writing, changing or reviewing JS/TS code. Covers language-level implementation choices, runtime tradeoffs, error handling, and import syntax and selective imports in relation to bundle size. Does not cover type modeling, module structure, framework behavior, styling or tool configuration.
 ---
 
 # JavaScript best practices

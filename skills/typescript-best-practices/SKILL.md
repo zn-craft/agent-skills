@@ -1,6 +1,6 @@
 ---
 name: typescript-best-practices
-description: TypeScript type modeling. Use when writing, changing, reviewing or refactoring TS code. Covers declaring types, narrowing boundary data from unknown, retiring any and assertions, expressing errors and domain concepts in types, choosing strictness, and typing Props / events / refs and generic components in .tsx. Does not cover JS style, module layout, JSX rendering, tsconfig or lint config.
+description: TypeScript type modeling. Use when writing, changing, reviewing or refactoring TS code. Covers declaring types, narrowing boundary data from unknown, retiring any and assertions, expressing errors and domain concepts in types, choosing strictness, and typing component contracts in `.tsx` and `.vue`. It does not set JavaScript style, file layout, rendering behavior or tool configuration.
 ---
 
 # TypeScript best practices
@@ -13,7 +13,7 @@ Every rule here rests on a criterion: when it applies, what signal says the code
 - External data starts as `unknown` and narrows through a type guard; no `any`, no `!`, no `@ts-ignore`.
 - Exported functions state their return type. Types and value definitions belonging to this module (`interface`, `type`, `enum`, `as const` value tables) go into `xxx.type.ts` by default, and do not need two call sites before they earn their own file. `declare` and third-party augmentations go into `xxx.d.ts`; functions and classes stay in the implementation file.
 - Adding types does not move business logic and does not add dependencies. When the project has no `strict`, keep to strict style in the files this change touches.
-- In a `.tsx` file, only types are in scope: Props, events, refs, generic components. Component boundaries, state, Hooks, Effects and render behavior belong elsewhere.
+- In a `.tsx` or `.vue` file, only type contracts are in scope: Props, events, models, slots, refs and generic components. Component boundaries, state, effects and render behavior belong elsewhere.
 - Do not upgrade rule sets on your own, change `tsconfig` strictness, or reshuffle type files in bulk; those ripple through the whole codebase.
 
 ## Read on demand
@@ -28,6 +28,7 @@ Write to the rules above first. Look up the matching document when a specific qu
 | Moving off `any`, narrowing `unknown`, assertions and fallback branches, errors and async failures | [type-safety.md](references/type-safety.md) |
 | Type naming, `import type` and `export type`, class member modifiers and function parameters | [naming-and-declaration.md](references/naming-and-declaration.md) |
 | Typing component Props, events, refs and generic components in `.tsx` | [jsx-types.md](references/jsx-types.md) |
+| Typing Props, emits, models, slots, template refs and generic components in Vue SFCs | [vue-types.md](references/vue-types.md) |
 
 ### Business cases
 

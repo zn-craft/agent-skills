@@ -1,0 +1,4 @@
+interface:
+  display_name: "Vue 最佳实践"
+  short_description: "编写响应式状态清晰、行为可靠的 Vue 3 组件"
+  default_prompt: "使用 $vue-best-practices-zh：先确认 Vue 版本、项目约定和渲染环境，只阅读当前任务需要的专题，保留现有行为与 API 风格，并用项目已有脚本验证。"
