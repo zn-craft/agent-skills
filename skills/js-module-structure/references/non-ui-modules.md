@@ -125,5 +125,5 @@ export const useDebounce = <T,>(
 ## Boundaries
 
 - `xx.type.ts` may contain enums and `as const` value definitions, but does not execute initialization, registration, I/O or other side effects.
-- `xx.config.ts` holds data and fixed runtime values, not executable logic.
+- `xx.config.ts` holds fixed runtime values, mappings, defaults, and utility or pure functions that grow in number, become shared, or become more complex; it does not run initialization, registration, I/O or other side effects.
 - Request, state, async and test behavior follow project rules and are not prescribed here.

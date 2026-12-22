@@ -1,11 +1,11 @@
 ---
 name: js-best-practices
-description: JavaScript language-level style and structure decisions. Use when writing, changing or reviewing JS/TS code. Covers naming, function form, control flow, collections, async style and error handling, plus the tradeoffs in classes, inheritance, loops, memory allocation and caching. Does not cover TypeScript type modeling, module layout, framework components or build and lint config.
+description: Use when writing, changing or reviewing JS/TS code. Covers language-level implementation choices, runtime tradeoffs, error handling, and import syntax and selective imports in relation to bundle size.
 ---
 
 # JavaScript best practices
 
-These rules come from real projects rather than style preference: each one says when it applies, what signal shows the code went wrong, and how to fix it. This file answers language-level questions only; type modeling, component rendering, styling, comments and where files belong follow their own conventions.
+These rules come from real projects rather than style preference: each one says when it applies, what signal shows the code went wrong, and how to fix it. This file covers language-level code and import choices; type modeling, project directories and public entries, component rendering, styling, comments and file placement follow the project's own conventions.
 
 The rules assume a modern runtime (ES2023 and later). Before targeting something older, confirm the APIs exist, and re-check when the runtime or build target moves.
 
@@ -19,7 +19,7 @@ When one decision is covered by several conventions, decide in this order, earli
 
 Where a rule conflicts with lint, lint wins; change the lint config rather than hiding a writing problem behind `eslint-disable`. For a genuine local exception (generated code, logging on a startup path), disable it line by line with the reason next to it. Nothing under "Required" below may be deviated from; the "Default" section is decided by the order above.
 
-Do not reimplement with built-ins what a library or utility in the project already does — dates, decimal money and deep copies are where a second implementation shows up most. Import on demand, through named imports or subpaths, instead of a whole-package default import, and do not add a library the project does not already have for a small task.
+Do not reimplement with built-ins what a library or utility in the project already does — dates, decimal money and deep copies are where a second implementation shows up most. When importing code, take only what is used and prefer named imports or the package's public feature subpaths over a whole-package default import. Do not add a library the project does not already have for a small task.
 
 ## Required
 
@@ -61,7 +61,7 @@ Write with the rules above first, and look up the matching document when a speci
 | Naming, branching, defaults and optional chaining, changing a value | [control-flow-and-values.md](references/control-flow-and-values.md) |
 | Number and date precision, strings, equality, deep copies | [values-and-numbers.md](references/values-and-numbers.md) |
 | Sorting and de-duplication, property existence, `Map` or object | [objects-and-collections.md](references/objects-and-collections.md) |
-| How an import is written and what lands in the bundle | [imports.md](references/imports.md) |
+| Import syntax, whole-package and namespace imports, selective imports, and what lands in the bundle | [imports.md](references/imports.md) |
 | Repeated lookups in a loop, one pass instead of several, finishing early, memory allocation and object lifetime, when caching pays | [performance.md](references/performance.md) |
 | Concurrency, catching failures, finishing work, throwing and logging | [async-and-errors.md](references/async-and-errors.md) |
 

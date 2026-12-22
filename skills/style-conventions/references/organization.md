@@ -21,11 +21,11 @@ src/
     utilities.css     /* utility classes and shared snippets */
     vendors.css       /* third-party overrides, touching only published variables */
   components/
-    Button/
-      Button.module.css
+    userCard/
+      userCard.module.css
   pages/
-    Home/
-      Home.module.css
+    home/
+      home.module.css
 ```
 
 Component styles live in the component directory and `styles/` keeps only what crosses components. Swapping `.module.css` for a Vue scoped `<style>`, a `.wxss` file or a Tailwind entry file changes nothing about the placement.

@@ -1,11 +1,11 @@
 ---
 name: js-module-structure
-description: Plan module directories, file roles, code ownership and export relationships for JS/TS frontend apps, component libraries and utility libraries. Use when creating, splitting, moving or reorganizing modules, components and files, or when a change alters existing file responsibilities or import/export relationships. Not for backend projects.
+description: Decide how a JS/TS project is divided into directories and modules, which files make up each module directory, which file owns each piece of content, and which entry modules use to import each other. Use when creating, splitting, moving or reorganizing modules and files, or when changing file responsibilities or module boundaries. Not for backend projects.
 ---
 
 # JS/TS module structure
 
-Decide which file owns each piece of content, how files split, and how the module exports and imports them. Type modeling, component and business behavior, style values and test strategy follow the project's own rules.
+This skill answers three questions: how directories and modules are divided, which files make up each module directory and where each kind of content goes, and which entry other modules use to import it. How styles are written, how third-party packages are imported, how types are modeled, how components are split, and how business behavior is implemented follow the project's own conventions.
 
 One directory is one module. Utility libraries, component libraries, and an app's api, store, hooks, utils, component and page modules share this division. A framework only changes the main logic filename and required entries, not the other file roles. A conflicting team convention wins; this skill provides defaults.
 
@@ -19,24 +19,28 @@ One directory is one module. Utility libraries, component libraries, and an app'
 
 Files such as `xx.type.ts` and `xx.config.ts` are not a checklist. Do not create empty files, files with one re-export, or directory levels that exist only to complete the structure.
 
-## File roles
+Utility or pure functions closely tied to the current business may stay in the main logic when there are few of them and their logic is not complex. When their number grows, several sibling files share them, or their logic becomes complex, move them into `xx.config.ts` first. Split them into purpose-named files when they have an independent responsibility or keeping them in config would mix responsibilities. Utility functions reused across modules become a shared utility module.
+
+## Content placement and file roles
 
 Directory and file names are lowerCamelCase: `userCard/userCard.ts`, `userCard/userCard.tsx`. A component identifier in code is UpperCamelCase, or JSX and templates treat it as a native tag. Follow existing repository naming and do not mix styles inside one directory.
 
-| File | Role | When to create it |
+| Content | Default file | When to use it |
 | --- | --- | --- |
-| `xx.ts` / `xx.tsx` / `xx.vue` / `xx.js` | Main logic with the basename matching the directory. It carries implementation and interaction and does not duplicate declarations or configuration owned by siblings | Always the first file |
-| `index.ts` / `index.js` | Public entry that only re-exports. An entry aggregating child modules forwards every child entry with `export * from`; an entry beside sibling files explicitly exports the public members it needs. A native mini program follows the framework when `index.ts` is the page or component main logic | When the module is imported from outside |
-| `xx.config.ts` / `xx.config.js` | Module-level fixed values, configuration, mappings and defaults with no initialization, registration, I/O or other side effects | When runtime values genuinely need separate ownership |
-| `xx.type.ts` | Type declarations and module value definitions: `interface`, `type`, `enum`, `as const` value tables and their derived types, with no side effects. A JS project uses JSDoc `@typedef` or its existing type-file convention | When those declarations appear. They live here by default, with no reuse threshold |
-| `xx.mock.ts` / `xx.mock.js` | Mock data and the functions that generate it | When tests, previews or integration work need mock data |
-| `xx.json` | Pure static data with no logic | When non-TS consumers need the data. A native mini program cannot import JSON, so the data goes into a `.ts` file instead |
-| `xx.css` / `xx.module.css` | Component-private styles, beside the component and under the same name | When the component has styles. A `styles/` subdirectory comes only when there is more than one style file or the directory is a component library |
-| `xx.test.ts` / `xx.test.js` / JSX tests | Test file | When the project needs to keep matching tests |
+| Implementation, interaction and the module's main flow | `xx.ts` / `xx.tsx` / `xx.vue` / `xx.js`, with the basename matching the directory | Always start with the main logic file |
+| Public entry that only re-exports | `index.ts` / `index.js` | When the module is imported from outside. A native mini program follows the framework when `index.ts` is the page or component main logic |
+| `interface`, `type`, enums, `as const` value tables and derived types | `xx.type.ts` | As soon as those declarations appear, with no reuse threshold. A JS project uses JSDoc `@typedef` or its existing convention |
+| Runtime constants, defaults, mappings, configuration values, and utility or pure functions that grow in number, become shared, or become more complex | `xx.config.ts` / `xx.config.js` | When that content needs separate ownership or is shared by sibling files; a one-off literal stays in the main file |
+| Mock data and factories | `xx.mock.ts` / `xx.mock.js` | When tests, previews or integration work need mock data |
+| Pure static data | `xx.json` | When non-TS consumers need the data. A native mini program cannot import JSON, so the data goes into a `.ts` file instead |
+| Component-private styles | `xx.css` / `xx.module.css`, beside the component and under the same name | When the component has one private style file |
+| Multiple private style files for one component, or private styles for a component library | `styles/` inside the component or module directory | When one component has several style files or a component library groups private styles |
+| Shared application or global styles | `styles/` under the project source root | When styles serve several modules or the whole application |
+| Tests | `xx.test.ts` / `xx.test.js` / JSX tests | When the project needs to keep matching tests |
 
 `.d.ts` is for declaration files and third-party augmentations, not ordinary internal module types.
 
-Enums and `s const tables that define valid values go into `xx.type.ts`. Runtime mappings that turn those values into labels, styles or defaults go into `xx.config.ts`.
+Enums and `as const` tables that define valid values go into `xx.type.ts`. Runtime mappings that turn those values into labels, styles or defaults go into `xx.config.ts`.
 
 ## Common module types
 
@@ -64,7 +68,7 @@ If those siblings already exist, update them instead of adding a second declarat
 
 ## Exports and imports
 
-- The module entry exports and does nothing else; use `index.ts` in TypeScript projects and `index.js` in JavaScript projects. When a directory aggregates child modules, forward every child module's public entry with `export * from`. When an entry sits beside sibling files, explicitly export only the members that should be public. Both patterns can appear in one directory:
+- The module entry exports and does nothing else; use `index.ts` in TypeScript projects and `index.js` in JavaScript projects. A parent entry selects the child modules to expose and forwards each selected child entry in full with `export * from`; each child entry decides which of its own members are public. When an entry sits beside sibling files, explicitly export the public named or default exports it needs instead of forwarding the whole file. Both sources can appear in one entry:
 
 ```ts
 // src/user/index.ts
@@ -77,7 +81,7 @@ export { ProfileCard } from "./profileCard";
 export type { ProfileCardProps } from "./profileCard.type";
 ```
 
-- The child entry decides its public surface and the parent forwards it in full. Files inside the module import each other by relative path straight to the target, never back through an entry, which keeps cycles out and leaves internal files out of the public import graph.
+- Files inside the module import each other by relative path straight to the target, never back through an entry, which keeps cycles out.
 - The outside only knows the module entry: it exports what outside code may use, and outside code imports only through it (`import { xx } from "@/modules/user"`), never `from "@/modules/user/impl/detail"`. Reaching past the entry drags dependencies across layers and breaks every caller when that directory moves.
 - Named exports come first; `export default` is for a framework or loader that requires it, such as routing, lazy loading or a page entry. Export order: methods and components, then types, then constants, with types on their own `export type { ... }` line.
 - The module entry is the outward contract, and for a published library the export surface is a compatibility promise. Changing which members a child entry exposes is a public API change. When refactoring, add to the entry first and move the implementation after, so external import paths stay put.

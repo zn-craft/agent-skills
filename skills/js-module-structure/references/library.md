@@ -22,7 +22,7 @@ src/
     └── deepMerge.test.ts
 ```
 
-- The top-level `src/index.ts` forwards every capability's public entry with `export * from` and does not carry implementation.
+- The top-level `src/index.ts` only forwards the selected capability entries and does not carry implementation.
 - One capability exports one idea, so a directory like `deepMerge` never grows an `objectUtils` or `commonUtils` barrel above it.
 - A test file sits beside its implementation; testing tools and coverage requirements follow the project.
 
@@ -61,5 +61,5 @@ When one set of components serves both React and Vue:
 ## What not to do
 
 - Do not create general barrels such as `utils/`, `helpers/` or `constants/` in advance for possible future growth; they end up as a dumping ground for anything.
-- Do not put internal implementation or test files into a public entry (`export * from "./internal/xxx"`). A parent forwards a child's public entry; the child's own entry decides which sibling-file members are public. Once outside code can depend on an internal file, it becomes impossible to change freely.
+- Do not put internal implementation or test files into a public entry (`export * from "./internal/xxx"`). Once outside code can depend on an internal file, it becomes impossible to change freely.
 - Export compatibility follows the project's release-management rules.
