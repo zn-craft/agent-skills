@@ -1,0 +1,4 @@
+interface:
+  display_name: "Vue Best Practices"
+  short_description: "Write Vue 3 components with clear reactive state and reliable behavior"
+  default_prompt: "Use $vue-best-practices: check the Vue version, project conventions and rendering environment first, read only the references this task needs, preserve existing behavior and API style, and verify with the project's existing scripts."

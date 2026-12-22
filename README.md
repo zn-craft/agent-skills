@@ -53,11 +53,12 @@ powershell -ExecutionPolicy Bypass -File $env:TEMP\install-skill.ps1 js-module-s
 | --- | --- | --- |
 | [code-comments](skills/code-comments) | 规定注释该写什么、什么时候必须写、什么时候删掉，以及旧注释怎么处置。写或改代码、配置文件时使用，也用于整理遗留注释。不管 lint 规则、注释格式化、API 文档生成和提交信息。 | `npx skills add zn-craft/agent-skills --skill code-comments` |
 | [frontend-project-baseline](skills/frontend-project-baseline) | 给前端项目建立或修改工程化基线：包管理器与运行时约束、TypeScript、格式化与静态检查、环境变量、提交门禁、CI 必过项。新建项目定约束、存量项目接入 lint / 格式化 / 类型检查 / git hooks / CI、评审是否达标，或改 ESLint / Prettier / tsconfig / stylelint / husky / CI 配置时使用。与框架无关，单包与 monorepo 都适用，附探测脚本与可复制模板。不负责业务目录划分、产物优化与版本发布。 | `npx skills add zn-craft/agent-skills --skill frontend-project-baseline` |
-| [js-best-practices](skills/js-best-practices) | 写、改或评审 JS/TS 代码时使用，规定语言层实现选择、运行时取舍、错误处理，以及导入语法和按需引入对产物体积的影响。 | `npx skills add zn-craft/agent-skills --skill js-best-practices` |
+| [js-best-practices](skills/js-best-practices) | 写、改或评审 JS/TS 代码时使用，规定语言层实现选择、运行时取舍、错误处理，以及导入语法和按需引入对产物体积的影响。不负责类型建模、模块结构、框架行为、样式写法或工具配置。 | `npx skills add zn-craft/agent-skills --skill js-best-practices` |
 | [js-module-structure](skills/js-module-structure) | 决定 JS/TS 项目怎么划分目录和模块、每个模块目录由哪些文件组成、内容放在哪个文件，以及模块之间通过什么入口互相引用。新建、拆分、移动或重组模块和文件，或改变文件职责和模块边界时使用。后端项目不适用。 | `npx skills add zn-craft/agent-skills --skill js-module-structure` |
-| [react-best-practices](skills/react-best-practices) | 写、改或评审 React 组件时使用。涵盖组件拆分、状态归属、Hooks、Effect、数据请求、渲染和交互性能。SSR 或 RSC 按项目版本查阅。不负责构建配置、TypeScript 类型设计和 CSS 规范。 | `npx skills add zn-craft/agent-skills --skill react-best-practices` |
-| [style-conventions](skills/style-conventions) | 规定样式该怎么写：类名与作用域、变量与设计 token、选择器特异性、布局与响应式、主题与交互状态、行内样式与运行期值、全局样式边界与文件组织。新增或修改组件样式、把设计稿落成 CSS / SCSS / Less、写 CSS Modules、Vue scoped、Tailwind 或小程序 wxss、排查样式互相覆盖与魔法值时使用。不负责样式检查工具配置、产物优化和视觉设计评审。 | `npx skills add zn-craft/agent-skills --skill style-conventions` |
-| [typescript-best-practices](skills/typescript-best-practices) | TypeScript 的类型建模与写法决策。新建、修改、评审或重构 TS 代码时使用：类型怎么建（interface / type / 联合 / 枚举 / as const）、unknown 怎么收窄、any 与断言怎么过渡、错误与领域概念怎么用类型表达、严格度怎么取舍，以及 .tsx 的 Props / 事件 / ref / 泛型组件类型。不负责通用 JS 风格、模块目录、JSX 渲染和 tsconfig / lint 配置。 | `npx skills add zn-craft/agent-skills --skill typescript-best-practices` |
+| [react-best-practices](skills/react-best-practices) | 任务涉及由 React 或生态库驱动的任何行为时使用，以判断并落实 React 实现选择，不论行为位于组件内还是组件外。不负责打包器配置、样式表、测试配置或语言层 JS/TS 决策。 | `npx skills add zn-craft/agent-skills --skill react-best-practices` |
+| [style-conventions](skills/style-conventions) | 规定组件样式怎么写，覆盖作用域、变量、选择器、布局、主题、响应式与文件组织。新增或修改 CSS、CSS Modules、Tailwind 或小程序样式时使用。不负责样式检查工具配置、产物优化和视觉设计评审。 | `npx skills add zn-craft/agent-skills --skill style-conventions` |
+| [typescript-best-practices](skills/typescript-best-practices) | TypeScript 的类型建模与写法决策。新建、修改、评审或重构 TS 代码时使用：类型怎么建（interface / type / 联合 / 枚举 / as const）、unknown 怎么收窄、any 与断言怎么过渡、错误与领域概念怎么用类型表达、严格度怎么取舍，以及 `.tsx` 和 `.vue` 的组件契约类型。不负责 JavaScript 风格、文件布局、渲染行为或工具配置。 | `npx skills add zn-craft/agent-skills --skill typescript-best-practices` |
+| [vue-best-practices](skills/vue-best-practices) | 面向 Vue 3 应用的工程指导，覆盖模板、组件及 Vue 生态中的其他运行时代码。创建、修改或评审这些代码时使用。不适用于构建配置、CSS 写法、测试配置或语言层 JS/TS 规则。 | `npx skills add zn-craft/agent-skills --skill vue-best-practices` |
 
 ## 新增一个 skill
 

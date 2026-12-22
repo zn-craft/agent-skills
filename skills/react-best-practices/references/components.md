@@ -9,7 +9,58 @@
 - Independent UI becomes its own component; reusable stateful logic becomes a Hook; pure computation and formatting stay plain functions.
 - A child component is declared outside the parent function. It may live in the same file when only that file uses it, and the project's conventions decide whether it gets a file of its own. Redefining a component inside its parent remounts that subtree and loses local state.
 
-Inside a component, the usual order is local constants → state → derived values → Effects → event handlers → render. Adjust the order by dependency and keep code for one concern together.
+## Internal order
+
+- Start with the component signature and Props, then local refs, state and custom Hooks. Call every Hook unconditionally at the top level of the component.
+- Continue with derived values, actions and event handlers, then Effects, and finish with the returned JSX. Actions come before Effects because an Effect may call an action or include it in its dependency list; arrow functions are not available before their declaration.
+- Use `useMemo` with the derived value it supports and `useCallback` with the action it stabilizes. Add either only when the project has a measured need or an existing API contract requires a stable reference.
+- In a complex component, keep Hook calls in a deterministic order, then group the non-Hook state calculations and handlers by business concern. Do not scatter one feature across several distant sections just to follow a type-based layout.
+- Keep JSX declarative. Formatting, filtering and state transitions belong in derived values or handlers; simple display conditions can stay inline.
+- Blank lines separate sections. Add section comments only when a boundary is not clear from the names.
+
+The skeleton follows that order:
+
+```tsx
+import { useEffect, useState } from "react";
+import type { ReactElement } from "react";
+
+interface IOrderSummaryProps {
+  title: string;
+  onClose: () => void;
+}
+
+const OrderSummary = ({
+  title,
+  onClose,
+}: IOrderSummaryProps): ReactElement => {
+  const [isExpanded, setIsExpanded] = useState(false);
+
+  const normalizedTitle = title.trim();
+  const toggleLabel = isExpanded ? "Collapse" : "Expand";
+
+  const handleToggle = () => {
+    setIsExpanded((expanded) => !expanded);
+  };
+
+  useEffect(() => {
+    document.title = normalizedTitle;
+  }, [normalizedTitle]);
+
+  return (
+    <section>
+      <h2>{normalizedTitle}</h2>
+      <button type="button" onClick={handleToggle}>
+        {toggleLabel}
+      </button>
+      <button type="button" onClick={onClose}>
+        Close
+      </button>
+    </section>
+  );
+};
+
+export { OrderSummary };
+```
 
 ## Props and controlled mode
 

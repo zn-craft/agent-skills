@@ -55,6 +55,7 @@ Read only the files the current task needs.
 - Colours, spacing, radii and font sizes reference existing variables; a missing value joins that set rather than opening a parallel scale, and a project without variables follows the probe above.
 - When a token is referenced in several places and only one should change, override the local variable the component exposes, or add a finer semantic token, and leave the global value alone; a hard-coded literal carries its reason on the spot.
 - Styles go into a stylesheet by default; inline styles carry runtime values only, such as state or data-driven sizes and colours, while static appearance goes back to the stylesheet.
+- For a new Vue component, write component styles in a separate CSS Module file imported by the component script. Treat an existing `<style scoped>` block as the project's current convention and keep it until a separate migration.
 - A global file holds reset, variables, cross-component base typography and shared logic such as utility classes and reused mixins, never a rule aimed at `div`, `span` or `a` alone; component-private styles stay with the component.
 - No `#id` for positioning, no selector nested more than three deep, and no extra condition where one class would do.
 - A component library's own styles are used as they come; where a design differs, work through its published exits one level at a time rather than editing internal class names.

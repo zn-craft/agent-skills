@@ -9,7 +9,58 @@
 - 独立 UI 可提组件；可复用状态逻辑可提 Hook；纯计算和格式化用普通函数。
 - 要拆子组件时，提到父组件函数外。只在本文件使用时可以留在同一文件，按项目约定决定是否单独建文件。在父组件内重新定义子组件会让子树重新挂载，丢掉局部状态。
 
-组件内部可以按「局部常量 → state → 派生值 → Effect → 事件处理 → 渲染」组织。按依赖调整顺序，把同一件事的代码放在一起。
+## 内部顺序
+
+- 先写组件签名与 Props，再写局部 ref、state 和自定义 Hook。所有 Hook 都在组件顶层无条件调用。
+- 接着写派生值、动作与事件处理函数，再写 Effect，最后返回 JSX。动作放在 Effect 前，因为 Effect 可能调用某个动作，或把它放进依赖数组；箭头函数在声明前不可用。
+- `useMemo` 跟着它服务的派生值，`useCallback` 跟着它稳定的动作。只有项目已经测量出需要，或现有 API 契约要求稳定引用时才加入。
+- 复杂组件先保持 Hook 调用顺序固定，再把非 Hook 的状态计算和处理函数按业务关注点分组。不要为了按类型排版，把同一功能散落在多个相隔很远的位置。
+- JSX 保持声明式。格式化、筛选和状态转换放在派生值或处理函数里；简单展示条件可以留在 JSX 中。
+- 用空行区分阶段。只有名称本身看不出边界时，才加分区注释。
+
+下面的骨架按这个顺序组织：
+
+```tsx
+import { useEffect, useState } from "react";
+import type { ReactElement } from "react";
+
+interface IOrderSummaryProps {
+  title: string;
+  onClose: () => void;
+}
+
+const OrderSummary = ({
+  title,
+  onClose,
+}: IOrderSummaryProps): ReactElement => {
+  const [isExpanded, setIsExpanded] = useState(false);
+
+  const normalizedTitle = title.trim();
+  const toggleLabel = isExpanded ? "收起" : "展开";
+
+  const handleToggle = () => {
+    setIsExpanded((expanded) => !expanded);
+  };
+
+  useEffect(() => {
+    document.title = normalizedTitle;
+  }, [normalizedTitle]);
+
+  return (
+    <section>
+      <h2>{normalizedTitle}</h2>
+      <button type="button" onClick={handleToggle}>
+        {toggleLabel}
+      </button>
+      <button type="button" onClick={onClose}>
+        关闭
+      </button>
+    </section>
+  );
+};
+
+export { OrderSummary };
+```
 
 ## Props 与受控模式
 
