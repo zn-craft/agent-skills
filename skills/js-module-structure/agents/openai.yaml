@@ -1,4 +1,4 @@
 interface:
   display_name: "JS/TS module structure"
-  short_description: "Module directories and file roles for JS/TS projects"
-  default_prompt: "Use $js-module-structure to lay this feature out as a module directory tree."
+  short_description: "JS/TS directories, module composition, file placement and entry paths"
+  default_prompt: "Use $js-module-structure to settle the directory and module composition, content placement and reference entry for this change."

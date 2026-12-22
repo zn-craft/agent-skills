@@ -41,7 +41,7 @@ Add `index.ts` first so compilation recovers, then move each declaration or impl
 ## Gathering scattered files into a directory
 
 - The criterion is what always changes together, not whether the file names look alike.
-- When an `xx.util.ts` or `xx.helper.ts` holds one or two functions, merge it into the main logic or the module's `utils/` according to its consumers. Configuration holds data and fixed runtime values, not executable logic.
+- Utility or pure functions closely tied to the current business may stay in the main logic when there are few of them and their logic is not complex. When their number grows, several sibling files share them, or their logic becomes complex, move them into `xx.config.ts` first. Split them into purpose-named files when they have an independent responsibility or keeping them in config would mix responsibilities. Utility functions reused across modules become a shared utility module and must not run initialization, registration, I/O or other side effects.
 - After reorganizing, a file with no external reference can usually merge back into the main logic.
 - Reorganize one module at a time; mixing them loses the focus of the review.
 

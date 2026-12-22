@@ -21,11 +21,11 @@ src/
     utilities.css     /* 工具类与公共片段 */
     vendors.css       /* 第三方覆盖，只改它开放的变量 */
   components/
-    Button/
-      Button.module.css
+    userCard/
+      userCard.module.css
   pages/
-    Home/
-      Home.module.css
+    home/
+      home.module.css
 ```
 
 组件样式写在组件目录里，`styles/` 只留跨组件的部分。`.module.css` 换成 `.vue` 的 scoped `<style>`、`.wxss` 或 Tailwind 的入口文件，位置不变。
