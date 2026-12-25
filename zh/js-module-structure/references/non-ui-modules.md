@@ -8,7 +8,8 @@
 | --- | --- |
 | 主逻辑 | 与模块基名一致的 `.ts` / `.js`；api 按资源切文件，store 按 store 切文件，hooks / utils 按能力切文件 |
 | 类型、枚举、`as const` 取值表 | `xx.type.ts`；JS 项目使用 JSDoc `@typedef` 或仓库已有约定 |
-| 运行期固定值、映射、默认值 | `xx.config.ts` / `xx.config.js` |
+| 模块内的变量、运行期固定值、映射、默认值和辅助方法或纯函数 | `xx.config.ts` / `xx.config.js` |
+| 具有独立职责的业务代码 | `xx.<role>.ts` / `xx.<role>.js` |
 | mock 数据及生成函数 | `xx.mock.ts` / `xx.mock.js` |
 | 测试 | `xx.test.ts` / `xx.test.js` |
 | 模块入口 | `index.ts` / `index.js`，只做 re-export |
@@ -37,11 +38,26 @@ export interface IUserListResponse {
 
 ```ts
 // userApi.config.ts
+import type { IUserQuery } from "./userApi.type";
+
 export const USER_API = {
   list: "/api/users",
 };
 
 export const DEFAULT_PAGE_SIZE = 20;
+
+export const buildUserListPath = (query: IUserQuery = {}): string => {
+  const params = new URLSearchParams({
+    page: String(query.page ?? 1),
+    size: String(DEFAULT_PAGE_SIZE),
+  });
+
+  if (query.keyword) {
+    params.set("keyword", query.keyword);
+  }
+
+  return `${USER_API.list}?${params}`;
+};
 ```
 
 ```ts
@@ -58,26 +74,16 @@ export const makeUser = (overrides: Partial<IUser> = {}): IUser => ({
 ```ts
 // userApi.ts
 import { request } from "../http";
-import { DEFAULT_PAGE_SIZE, USER_API } from "./userApi.config";
+import { buildUserListPath } from "./userApi.config";
 import type { IUserListResponse, IUserQuery } from "./userApi.type";
 
 export const fetchUserList = (
   query: IUserQuery = {},
-): Promise<IUserListResponse> => {
-  const params = new URLSearchParams({
-    page: String(query.page ?? 1),
-    size: String(DEFAULT_PAGE_SIZE),
-  });
-
-  if (query.keyword) {
-    params.set("keyword", query.keyword);
-  }
-
-  return request<IUserListResponse>(`${USER_API.list}?${params}`);
-};
+): Promise<IUserListResponse> =>
+  request<IUserListResponse>(buildUserListPath(query));
 ```
 
-`request` 代表项目已有的请求适配器。类型、默认值和接口地址分别从各自文件读取。
+`request` 代表项目已有的请求适配器。类型、默认值、接口地址和辅助路径构造方法分别从各自文件读取。
 
 ## hooks 示例
 
@@ -125,5 +131,6 @@ export const useDebounce = <T,>(
 ## 边界
 
 - `xx.type.ts` 可以包含枚举和 `as const` 取值定义，但不执行初始化、注册、IO 等副作用。
-- `xx.config.ts` 放运行期固定值、映射、默认值，以及数量增多、被共享或逻辑复杂的工具函数或纯函数；不执行初始化、注册、IO 等副作用。
+- `xx.config.ts` 默认放模块内的变量、运行期固定值、映射、默认值和辅助方法或纯函数。
+- 继续放在 config 中会让无关职责混杂时，把独立内容拆到按职责命名的同级文件 `xx.<role>.ts`；只有该职责确实存在时才创建。
 - 请求、状态、异步和测试行为按项目规则，不在本文件里另行规定。

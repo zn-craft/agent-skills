@@ -9,7 +9,7 @@ The same sequence works for any JS/TS module: utility library, api, store or com
 1. Establish how it is imported from outside: `rg "from ['\"].*<old path>"`, and write down every call site.
 2. Create the directory and move the main logic into it whole. External call sites break at this point, which is expected.
 3. Add `index.ts` with re-exports, restoring the outward contract.
-4. Then split file by file: move type and value definitions first, then runtime configuration, fixing imports after each move.
+4. Then split by role: move type and value definitions into `xx.type.ts`, and module-local variables, runtime configuration, defaults, mappings and supporting methods into `xx.config.ts`. Move a distinct responsibility into a role-named sibling `xx.<role>.ts` only when that responsibility exists. Fix imports after each move.
 5. Create mock and test files only when they gain real content.
 6. Finish by running the project checks and confirming no file exists both in the old place and inside the directory.
 
@@ -36,13 +36,13 @@ src/utils/formatDate/
 └── formatDate.test.ts
 ```
 
-Add `index.ts` first so compilation recovers, then move each declaration or implementation file one at a time. No external call site changes.
+Add `index.ts` first so compilation recovers, then move each declaration or responsibility file one at a time. No external call site changes.
 
 ## Gathering scattered files into a directory
 
 - The criterion is what always changes together, not whether the file names look alike.
-- Apply the placement rule to each concern being extracted. Do not create a catch-all utility file just because several files are moving at once; shared helpers still need one clear owner and no module side effects.
-- After reorganizing, a file with no external reference can usually merge back into the main logic.
+- Apply the placement rule to each concern being extracted. Do not create a catch-all utility file just because several files are moving at once. A sibling `xx.<role>.ts` is valid only when it owns one clear responsibility, and it has no module side effects.
+- After reorganizing, a file with no external reference and no independent responsibility can usually fold back into `xx.config.ts` or the main flow according to its role.
 - Reorganize one module at a time; mixing them loses the focus of the review.
 
 ## What not to do

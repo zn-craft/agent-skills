@@ -19,7 +19,9 @@ One directory is one module. Utility libraries, component libraries, and an app'
 
 Files such as `xx.type.ts` and `xx.config.ts` are not a checklist. Do not create empty files, files with one re-export, or directory levels that exist only to complete the structure.
 
-Utility or pure functions closely tied to the current business may stay in the main logic when there are few of them and their logic is not complex. When their number grows, several sibling files share them, or their logic becomes complex, move them into `xx.config.ts` first. Split them into purpose-named files when they have an independent responsibility or keeping them in config would mix responsibilities. Utility functions reused across modules become a shared utility module.
+Once a module-local variable, runtime constant, default, mapping, configuration value or supporting method is named or extracted, its default home is `xx.config.ts`. The main logic keeps the primary flow, rendering, interaction, event handlers and orchestration; a literal read only at its point of use may stay inline.
+
+When that content gains an independent responsibility, or keeping it in config would mix unrelated concerns, create a role-named sibling `xx.<role>.ts` from the actual business need. Choose `<role>` from what the file owns, such as a stateless utility or a helper tied to a concrete business flow. Do not pre-create these files or turn them into catch-all buckets. Utility functions reused across modules become a shared utility module.
 
 ## Content placement and file roles
 
@@ -30,7 +32,8 @@ Directory and file names are lowerCamelCase: `userCard/userCard.ts`, `userCard/u
 | Implementation, interaction and the module's main flow | `xx.ts` / `xx.tsx` / `xx.vue` / `xx.js`, with the basename matching the directory | Always start with the main logic file |
 | Public entry that only re-exports | `index.ts` / `index.js` | When the module is imported from outside. A native mini program follows the framework when `index.ts` is the page or component main logic |
 | `interface`, `type`, enums, `as const` value tables and derived types | `xx.type.ts` | As soon as those declarations appear, with no reuse threshold. A JS project uses JSDoc `@typedef` or its existing convention |
-| Runtime constants, defaults, mappings, configuration values, and utility or pure functions that grow in number, become shared, or become more complex | `xx.config.ts` / `xx.config.js` | When that content needs separate ownership or is shared by sibling files; a one-off literal stays in the main file |
+| Module-local variables, runtime constants, defaults, mappings, configuration values, and supporting methods or pure functions | `xx.config.ts` / `xx.config.js` | Default destination once the content is named or extracted; it does not run initialization, registration, I/O or other side effects |
+| Role-specific code with a distinct responsibility | `xx.<role>.ts` / `xx.<role>.js` | When config would mix unrelated responsibilities; choose `<role>` from the actual responsibility and create the file only when its content exists |
 | Mock data and factories | `xx.mock.ts` / `xx.mock.js` | When tests, previews or integration work need mock data |
 | Pure static data | `xx.json` | When non-TS consumers need the data. A native mini program cannot import JSON, so the data goes into a `.ts` file instead |
 | Component-private styles | `xx.css` / `xx.module.css`, beside the component and under the same name | When the component has one private style file |
@@ -62,6 +65,7 @@ An existing module has only `userCard.tsx`, and a feature adds a constrained set
 - Put the state union, `as const` table and props in a new `userCard.type.ts`.
 - Put the fixed state-to-label and state-to-style mappings in a new `userCard.config.ts`.
 - Keep `userCard.tsx` for rendering, events and applying those mappings.
+- If label formatting or action derivation gains an independent responsibility, create `userCard.<role>.ts` and choose `<role>` from the actual responsibility, whether it is a stateless formatter or card-specific action logic; create only the needed file.
 - Add the module entry only when outside code needs a stable import, then export the component and public types.
 
 If those siblings already exist, update them instead of adding a second declaration or mapping inside the TSX.
