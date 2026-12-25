@@ -7,7 +7,7 @@ userCard/
 ├── index.ts              # export { UserCard } from "./userCard";
 │                         # export type { IUserCardProps } from "./userCard.type";
 ├── userCard.tsx          # 组件主逻辑，导出 UserCard
-├── userCard.config.ts    # 尺寸映射与默认值
+├── userCard.config.ts    # 模块变量、尺寸映射、默认值与辅助方法
 ├── userCard.type.ts      # IUserCardProps 等对外类型
 ├── userCard.mock.ts      # makeUserCardProps(): IUserCardProps
 ├── userCard.module.css   # 组件私有样式
@@ -21,6 +21,7 @@ userCard/
 - 文件名小驼峰，组件标识符用大驼峰。被框架或懒加载要求默认导出时，入口文件改用 `export default`。
 - 类型默认都写进 `xx.type.ts`：props、state、接口数据结构、枚举和 `as const` 取值表。不要把具名类型声明散落在 `xx.tsx` 里。
 - 已经独立成文件的 Hook 使用 `useXx.ts` 命名，放在当前模块的同级或 `hooks/` 下。
+- `userCard.config.ts` 默认承载模块变量、映射、默认值和辅助方法；只有某项职责需要独立维护时，才创建 `userCard.<role>.ts`。
 - 样式与组件同级同名，CSS Modules 用 `userCard.module.css`。多个组件共用的样式令牌放上层模块，不要放组件目录里。
 - mock 数据及其生成函数放 `xx.mock.ts`；测试放 `xx.test.tsx`，具体写法沿用项目测试规范。
 - 路由 / 懒加载指向的文件要默认导出，这是具名导出的例外：`lazy(() => import("./userCard"))` 拿到的是默认导出。目录坚持具名导出时，用 `lazy(() => import("./userCard").then((m) => ({ default: m.UserCard })))`，或者让路由直接指向 `userCard.tsx`。
@@ -95,4 +96,4 @@ export { UserCard } from "./userCard";
 export type { IUserCardProps, UserCardSize } from "./userCard.type";
 ```
 
-组件只从 `userCard.type.ts` 拿类型、从 `userCard.config.ts` 拿映射；模块外只认 `userCard/index.ts`，主逻辑换文件不影响调用方。
+组件从 `userCard.type.ts` 拿类型，从 `userCard.config.ts` 拿变量、映射、默认值和辅助方法；独立职责放按职责命名的同级文件。模块外只认 `userCard/index.ts`，主逻辑换文件不影响调用方。

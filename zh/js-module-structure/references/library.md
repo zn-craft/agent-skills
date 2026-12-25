@@ -24,6 +24,7 @@ src/
 
 - 顶层 `src/index.ts` 只转发选中的能力入口，不写实现。
 - 一个能力只导出一个概念，`deepMerge` 这类目录不要再拉出 `objectUtils`、`commonUtils` 桶目录。
+- 模块内的变量、默认值、映射和辅助方法默认放 `xx.config.ts`。其中某项形成独立职责时，再创建按职责命名的同级文件 `formatDate.<role>.ts`；`<role>` 由它承担的职责决定，不要提前创建多个变体。
 - 测试文件跟实现同级；测试工具和覆盖要求沿用项目规则。
 
 ## 组件库
@@ -47,7 +48,7 @@ src/
 
 - 组件目录和文件名同样用小驼峰（`button/button.tsx`），代码里的组件名用大驼峰。
 - props 类型必须对外导出，类型就是组件库 API 的一部分。
-- `variant` / `size` 这类运行期映射放 `xx.config.ts`；取值定义和派生类型放 `xx.type.ts`。
+- 模块内的变量、`variant` / `size` 这类运行期映射、默认值和辅助方法默认放 `xx.config.ts`；取值定义和派生类型放 `xx.type.ts`。只有某项独立职责需要自己的文件时，才创建 `button.<role>.ts`。
 - 跨组件的共享内容（主题令牌、`useControllableState` 这类通用 hook）放上层模块，不要从 `button/` 里反向 import，避免组件之间互相依赖。
 
 ## 多框架组件库
@@ -56,10 +57,10 @@ src/
 
 - 共享的类型、常量、工具放上层（`core/` 或 `shared/`），框架实现各自一个子目录（`react/`、`vue/`），不要在主逻辑里混写两套渲染代码。
 - 每个框架入口各自一个 `index.ts`，由 `package.json` 的 `exports` 指向，使用者不该看到另一框架的实现。
-- 共享层的文件照旧按 `xx.ts` / `xx.type.ts` / `xx.config.ts` 分工。
+- 共享层仍按职责分工：`xx.ts` 放主流程，`xx.type.ts` 放类型，`xx.config.ts` 默认放变量、配置、默认值和辅助方法；只有形成独立职责时才增加 `xx.<role>.ts`。
 
 ## 什么不该做
 
-- 不要为了"以后可能扩展"提前建 `utils/`、`helpers/`、`constants/` 这类通用桶，它们最后会变成什么都往里塞的垃圾场。
+- 不要为了"以后可能扩展"提前建 `utils/`、`helpers/`、`constants/` 这类通用桶，它们最后会变成什么都往里塞的垃圾场。`button.<role>.ts` 这种同级文件，只有在承担一项明确职责时才能创建。
 - 不要把内部实现文件或测试文件挂进公共入口（`export * from "./internal/xxx"`）；一旦外部代码能依赖内部文件，它就改不动了。
 - 导出面的兼容策略沿用项目的版本管理规则。

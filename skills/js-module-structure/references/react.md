@@ -7,7 +7,7 @@ userCard/
 ├── index.ts              # export { UserCard } from "./userCard";
 │                         # export type { IUserCardProps } from "./userCard.type";
 ├── userCard.tsx          # component logic, exporting UserCard
-├── userCard.config.ts    # size mapping and defaults
+├── userCard.config.ts    # module variables, size mapping, defaults and supporting methods
 ├── userCard.type.ts      # IUserCardProps and other public types
 ├── userCard.mock.ts      # makeUserCardProps(): IUserCardProps
 ├── userCard.module.css   # component-private styles
@@ -21,6 +21,7 @@ When requests, subscriptions, timers or reusable logic go into their own file, u
 - File names are lowerCamelCase and component identifiers UpperCamelCase. When a framework or lazy import requires a default export, use it on the entry that needs it.
 - Types live in `xx.type.ts` by default: props, state, API structures, enums and `as const` value tables. Do not scatter named type declarations through `xx.tsx`.
 - A Hook that is already in its own file uses the `useXx.ts` name and lives beside the module or under `hooks/`.
+- `userCard.config.ts` owns module-local variables, mappings, defaults and supporting methods by default. Create `userCard.<role>.ts` only when one responsibility needs separate ownership.
 - Styles sit beside the component under the same name, with CSS Modules as `userCard.module.css`. A style token shared by several components belongs to a higher-level module.
 - Put mock data and factories in `xx.mock.ts`; put tests in `xx.test.tsx` and follow the project's testing convention.
 - A file reached by routing or lazy loading needs a default export, which is the exception to named exports: `lazy(() => import("./userCard"))` receives the default export. A directory that insists on named exports writes `lazy(() => import("./userCard").then((m) => ({ default: m.UserCard })))`, or lets the route point straight at `userCard.tsx`.
@@ -95,4 +96,4 @@ export { UserCard } from "./userCard";
 export type { IUserCardProps, UserCardSize } from "./userCard.type";
 ```
 
-The component takes type and value definitions from `userCard.type.ts` and runtime mappings from `userCard.config.ts`; outside the module only `userCard/index.ts` is known.
+The component takes type and value definitions from `userCard.type.ts` and variables, mappings, defaults and supporting methods from `userCard.config.ts`; independent responsibilities use role-named siblings, and outside the module only `userCard/index.ts` is known.

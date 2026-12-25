@@ -8,7 +8,8 @@ This reference only decides where content lives. Request, state, async and test 
 | --- | --- |
 | Main logic | A `.ts` or `.js` file matching the module basename; api splits by resource, stores one per file, hooks and utils split by capability |
 | Types, enums and `as const` value tables | `xx.type.ts`; a JS project uses JSDoc `@typedef` or its existing convention |
-| Runtime fixed values, mappings and defaults | `xx.config.ts` / `xx.config.js` |
+| Module-local variables, runtime fixed values, mappings, defaults and supporting methods or pure functions | `xx.config.ts` / `xx.config.js` |
+| Role-specific code with a distinct responsibility | `xx.<role>.ts` / `xx.<role>.js` |
 | Mock data and factories | `xx.mock.ts` / `xx.mock.js` |
 | Tests | `xx.test.ts` / `xx.test.js` |
 | Module entry | `index.ts` / `index.js`, re-exports only |
@@ -37,11 +38,26 @@ export interface IUserListResponse {
 
 ```ts
 // userApi.config.ts
+import type { IUserQuery } from "./userApi.type";
+
 export const USER_API = {
   list: "/api/users",
 };
 
 export const DEFAULT_PAGE_SIZE = 20;
+
+export const buildUserListPath = (query: IUserQuery = {}): string => {
+  const params = new URLSearchParams({
+    page: String(query.page ?? 1),
+    size: String(DEFAULT_PAGE_SIZE),
+  });
+
+  if (query.keyword) {
+    params.set("keyword", query.keyword);
+  }
+
+  return `${USER_API.list}?${params}`;
+};
 ```
 
 ```ts
@@ -58,26 +74,16 @@ export const makeUser = (overrides: Partial<IUser> = {}): IUser => ({
 ```ts
 // userApi.ts
 import { request } from "../http";
-import { DEFAULT_PAGE_SIZE, USER_API } from "./userApi.config";
+import { buildUserListPath } from "./userApi.config";
 import type { IUserListResponse, IUserQuery } from "./userApi.type";
 
 export const fetchUserList = (
   query: IUserQuery = {},
-): Promise<IUserListResponse> => {
-  const params = new URLSearchParams({
-    page: String(query.page ?? 1),
-    size: String(DEFAULT_PAGE_SIZE),
-  });
-
-  if (query.keyword) {
-    params.set("keyword", query.keyword);
-  }
-
-  return request<IUserListResponse>(`${USER_API.list}?${params}`);
-};
+): Promise<IUserListResponse> =>
+  request<IUserListResponse>(buildUserListPath(query));
 ```
 
-`request` represents the project's existing request adapter. Types, defaults and endpoint data are imported from their owning files.
+`request` represents the project's existing request adapter. Types, defaults, endpoint data and the supporting path builder are imported from their owning files.
 
 ## hooks example
 
@@ -125,5 +131,6 @@ export const useDebounce = <T,>(
 ## Boundaries
 
 - `xx.type.ts` may contain enums and `as const` value definitions, but does not execute initialization, registration, I/O or other side effects.
-- `xx.config.ts` holds fixed runtime values, mappings, defaults, and utility or pure functions that grow in number, become shared, or become more complex; it does not run initialization, registration, I/O or other side effects.
+- `xx.config.ts` is the default home for module-local variables, fixed runtime values, mappings, defaults and supporting methods or pure functions.
+- When config would mix unrelated responsibilities, split the independent content into a role-named sibling `xx.<role>.ts`. Create it only when that responsibility exists.
 - Request, state, async and test behavior follow project rules and are not prescribed here.
